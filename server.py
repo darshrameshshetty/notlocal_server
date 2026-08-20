@@ -1,15 +1,11 @@
-from mcp.server.fastmcp import FastMCP
-
+from fastmcp import FastMCP
+import os
 
 # =========================================================
 # CREATE MCP SERVER
 # =========================================================
 
-mcp = FastMCP(
-    "Remote Tools Server",
-    stateless_http=True,
-    json_response=True
-)
+mcp = FastMCP("Remote Tools Server")
 
 
 # =========================================================
@@ -80,4 +76,13 @@ def calculate_square(number: float) -> float:
 # STREAMABLE HTTP APPLICATION
 # =========================================================
 
-app = mcp.streamable_http_app()
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+
+    mcp.run(
+        transport="http",
+        host="0.0.0.0",
+        port=port
+    )
